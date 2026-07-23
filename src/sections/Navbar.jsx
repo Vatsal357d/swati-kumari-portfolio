@@ -17,29 +17,36 @@ export default function Navbar({
         left: 0,
         right: 0,
         zIndex: 100,
-        padding: "0 4%",
         background: scrolled
-          ? "rgba(253, 251, 247, 0.97)"
-          : "rgba(253, 251, 247, 0.88)",
+          ? "rgba(253,251,247,0.97)"
+          : "rgba(253,251,247,0.90)",
         backdropFilter: "blur(16px)",
-        borderBottom: scrolled ? "1px solid #eee8db" : "1px solid rgba(238, 232, 219, 0.5)",
-        boxShadow: scrolled ? "0 4px 20px rgba(0, 0, 0, 0.04)" : "none",
-        transition: "all 0.4s ease",
+        borderBottom: "1px solid rgba(238,232,219,0.7)",
+        boxShadow: scrolled
+          ? "0 6px 20px rgba(0,0,0,0.05)"
+          : "none",
+        transition: "all 0.3s ease",
       }}
     >
       <div
         style={{
-          maxWidth: 1340,
+          maxWidth: "1400px",
           margin: "0 auto",
-          height: 84,
+          height: "84px",
+          padding: "0 40px",
           display: "flex",
           alignItems: "center",
         }}
       >
-        {/* 1. Top-Left Logo */}
+        {/* Logo */}
         <div
-          style={{ cursor: "pointer", display: "flex", alignItems: "center", flexShrink: 0, marginRight: 36 }}
           onClick={() => scrollTo("Home")}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            cursor: "pointer",
+            flexShrink: 0,
+          }}
         >
           <img
             src={logoImg}
@@ -53,127 +60,124 @@ export default function Navbar({
           />
         </div>
 
-        {/* 2. Desktop Navigation Links (positioned right next to the logo) */}
+        {/* Navigation */}
         <div
           className="desktop-nav"
           style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 4,
             flex: 1,
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            gap: "28px",
           }}
         >
           {NAV_LINKS.map((item) => (
             <button
               key={item}
+              onClick={() => scrollTo(item)}
               className="nav-link"
               style={{
-                color:
-                  active === item
-                    ? GOLD
-                    : "#2c2a27",
+                border: "none",
+                background: "transparent",
+                cursor: "pointer",
+                color: active === item ? GOLD : "#2b2b2b",
                 fontWeight: active === item ? 700 : 500,
-                fontSize: 13.5,
-                padding: "8px 12px",
+                fontSize: "15px",
                 letterSpacing: "0.2px",
+                padding: "8px 0",
+                transition: "0.3s",
                 whiteSpace: "nowrap",
               }}
-              onClick={() => scrollTo(item)}
             >
               {item}
             </button>
           ))}
         </div>
 
-        {/* 3. Book Now CTA (pushed to far right) */}
+        {/* Book Now Button */}
         <button
           className="btn-gold desktop-cta"
+          onClick={() => scrollTo("Contact")}
           style={{
-            marginLeft: "auto",
-            padding: "10px 24px",
-            fontSize: 13,
+            padding: "12px 28px",
+            fontSize: "15px",
             fontWeight: 600,
+            border: "none",
+            borderRadius: "8px",
+            cursor: "pointer",
             flexShrink: 0,
           }}
-          onClick={() =>
-            scrollTo("Contact")
-          }
         >
           Book Now
         </button>
 
-        {/* 4. Mobile Menu Button */}
+        {/* Mobile Menu Button */}
         <button
           className="mobile-menu"
+          onClick={() => setMenuOpen(!menuOpen)}
           style={{
             display: "none",
-            border: "none",
-            background: "none",
-            color: NAVY,
-            fontSize: 28,
-            cursor: "pointer",
             marginLeft: "auto",
+            border: "none",
+            background: "transparent",
+            fontSize: "30px",
+            cursor: "pointer",
+            color: NAVY,
           }}
-          onClick={() =>
-            setMenuOpen(!menuOpen)
-          }
         >
           ☰
         </button>
       </div>
 
-      {/* Mobile Dropdown Menu */}
+      {/* Mobile Menu */}
       {menuOpen && (
         <div
           style={{
             background: "#fdfbf7",
-            padding: "16px 5%",
+            padding: "20px 5%",
+            borderTop: "1px solid #eee8db",
             borderBottom: "1px solid #eee8db",
           }}
         >
           {NAV_LINKS.map((item) => (
             <button
               key={item}
-              className="nav-link"
+              onClick={() => {
+                scrollTo(item);
+                setMenuOpen(false);
+              }}
               style={{
                 display: "block",
                 width: "100%",
                 textAlign: "left",
-                padding: "10px 0",
-                fontSize: 15,
-                color:
-                  active === item
-                    ? GOLD
-                    : NAVY,
+                border: "none",
+                background: "transparent",
+                padding: "14px 0",
+                fontSize: "16px",
+                color: active === item ? GOLD : NAVY,
+                cursor: "pointer",
               }}
-              onClick={() =>
-                scrollTo(item)
-              }
             >
               {item}
             </button>
           ))}
-          
-          <div
+
+          <button
+            className="btn-gold"
+            onClick={() => {
+              scrollTo("Contact");
+              setMenuOpen(false);
+            }}
             style={{
-              marginTop: 16,
-              paddingTop: 16,
-              borderTop: "1px solid #eee8db",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
+              width: "100%",
+              marginTop: "18px",
+              padding: "12px",
+              fontSize: "15px",
+              fontWeight: 600,
             }}
           >
-            <img
-              src={logoImg}
-              alt="Mercurio Academy Logo"
-              style={{
-                height: 52,
-                width: "auto",
-                mixBlendMode: "multiply",
-              }}
-            />
-          </div>
+            Book Now
+          </button>
         </div>
       )}
     </nav>
